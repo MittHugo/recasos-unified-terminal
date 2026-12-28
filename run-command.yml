@@ -1,0 +1,19 @@
+
+---
+- name: Run command across ReCasaOS computers
+  hosts: site
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Execute requested command
+      ansible.builtin.shell: "{{ cluster_command }}"
+      register: command_result
+      changed_when: true
+
+    - name: Display output
+      ansible.builtin.debug:
+        msg: |
+          Host: {{ inventory_hostname }}
+          Output: {{ command_result.stdout }}
+          Errors: {{ command_result.stderr }}
