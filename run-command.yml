@@ -2,7 +2,7 @@
 ---
 - name: Run command across ReCasaOS computers
   hosts: site
-  become: true
+  become: false
   gather_facts: false
 
   tasks:
